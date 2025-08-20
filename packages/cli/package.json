@@ -7,7 +7,6 @@
     "varlet"
   ],
   "license": "MIT",
-  "author": "haoziqaq <357229046@qq.com>",
   "type": "module",
   "main": "./lib/node/index.js",
   "module": "./lib/node/index.js",
@@ -29,7 +28,6 @@
     "@babel/core": "^7.25.2",
     "@babel/preset-typescript": "^7.24.7",
     "@inquirer/prompts": "^6.0.1",
-    "@changba-compnent-v3/release": "^0.3.3",
     "@changba-compnent-v3/shared": "workspace:*",
     "@changba-compnent-v3/vite-plugins": "workspace:*",
     "@vitejs/plugin-vue": "catalog:",

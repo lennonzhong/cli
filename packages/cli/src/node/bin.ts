@@ -95,98 +95,50 @@ program
   .description('Compile varlet style vars')
   .action(async () => {
     const { styleVars } = await import('./commands/styleVars.js')
-
     return styleVars()
   })
 
-program
-  .command('create')
-  .description('Create a component directory')
-  .option('-i, --internal', 'varlet internal mode')
-  .option('-n, --name <componentName>', 'Component name')
-  .option('-s, --sfc', 'Generate files in sfc format')
-  .option('-t, --tsx', 'Generate files in tsx format')
-  .option('-l, --locale', 'Generator internationalized files')
-  .action(async (options) => {
-    const { create } = await import('./commands/create.js')
+// program
+//   .command('create')
+//   .description('Create a component directory')
+//   .option('-i, --internal', 'varlet internal mode')
+//   .option('-n, --name <componentName>', 'Component name')
+//   .option('-s, --sfc', 'Generate files in sfc format')
+//   .option('-t, --tsx', 'Generate files in tsx format')
+//   .option('-l, --locale', 'Generator internationalized files')
+//   .action(async (options) => {
+//     const { create } = await import('./commands/create.js')
 
-    return create(options)
-  })
+//     return create(options)
+//   })
 
-program
-  .command('test')
-  .description('Run test in work directory')
-  .option('-w, --watch', 'Watch files for changes and rerun tests related to changed files')
-  .option('-c, --component <componentName>', 'Test a specific component')
-  .option('-cov, --coverage', 'Generate the coverage')
-  .action(async (options) => {
-    const { test } = await import('./commands/test.js')
+// program
+//   .command('test')
+//   .description('Run test in work directory')
+//   .option('-w, --watch', 'Watch files for changes and rerun tests related to changed files')
+//   .option('-c, --component <componentName>', 'Test a specific component')
+//   .option('-cov, --coverage', 'Generate the coverage')
+//   .action(async (options) => {
+//     const { test } = await import('./commands/test.js')
 
-    return test(options)
-  })
+//     return test(options)
+//   })
 
-program
-  .command('gen')
-  .description('Generate cli application')
-  .option('-n, --name <applicationName>', 'Application name')
-  .option('-s, --sfc', 'Generate files in sfc format')
-  .option('-t, --tsx', 'Generate files in tsx format')
-  .option('-l, --locale', 'Generator internationalized files')
-  .action(async (options) => {
-    const { gen } = await import('./commands/gen.js')
+// program
+//   .command('changelog')
+//   .option('-rc --releaseCount <releaseCount>', 'Release count')
+//   .option('-f --file <file>', 'Changelog filename')
+//   .description('Generate changelog')
+//   .action(async (options) => {
+//     return changelog(options)
+//   })
 
-    return gen(options)
-  })
-
-program
-  .command('changelog')
-  .option('-rc --releaseCount <releaseCount>', 'Release count')
-  .option('-f --file <file>', 'Changelog filename')
-  .description('Generate changelog')
-  .action(async (options) => {
-    const { changelog } = await import('@changba-compnent-v3/release')
-
-    return changelog(options)
-  })
-
-program
-  .command('release')
-  .option('-r --remote <remote>', 'Remote name')
-  .description('Release all packages and generate changelogs')
-  .action(async (options) => {
-    const { release } = await import('@changba-compnent-v3/release')
-
-    return release(options)
-  })
-
-program
-  .command('commit-lint')
-  .option('-p --commitMessagePath <path>', 'Git commit message path')
-  .option('-r --commitMessageRe <reg>', 'Validate the regular of whether the commit message passes')
-  .option('-e --errorMessage <message>', 'Validation failed to display error messages')
-  .option('-w --warningMessage <message>', 'Validation failed to display warning messages')
-  .description('Lint commit message')
-  .action(async (options) => {
-    const { commitLint } = await import('@changba-compnent-v3/release')
-
-    return commitLint(options)
-  })
-
-program
-  .command('checklist <gitParams>')
-  .description('Display a checklist for confirmation')
-  .action(async (options) => {
-    const { checklist } = await import('./commands/checklist.js')
-
-    return checklist(options)
-  })
-
-program.on('command:*', async ([cmd]) => {
-  const { default: logger } = await import('./shared/logger.js')
-
-  program.outputHelp()
-  logger.error(`\nUnknown command ${cmd}.\n`)
-  process.exitCode = 1
-})
+// program
+//   .command('release')
+//   .option('-r --remote <remote>', 'Remote name')
+//   .description('Release all packages and generate changelogs')
+//   .action(async (options) => {
+//     return release(options)
+//   })
 
 program.parse()

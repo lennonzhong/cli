@@ -41,15 +41,15 @@
     "types"
   ],
   "scripts": {
-    "build": "varlet-cli build",
-    "compile": "varlet-cli compile",
-    "compile:style-vars": "varlet-cli compile:style-vars",
-    "create": "varlet-cli create -i",
-    "dev": "varlet-cli dev",
-    "preview": "varlet-cli preview",
-    "test": "varlet-cli test",
-    "test:coverage": "varlet-cli test -cov",
-    "test:watch": "varlet-cli test -w -cov"
+    "build": "component-cli build",
+    "compile": "component-cli compile",
+    "compile:style-vars": "component-cli compile:style-vars",
+    "create": "component-cli create -i",
+    "dev": "component-cli dev",
+    "preview": "component-cli preview",
+    "test": "component-cli test",
+    "test:coverage": "component-cli test -cov",
+    "test:watch": "component-cli test -w -cov"
   },
   "dependencies": {
     "@popperjs/core": "^2.11.6",

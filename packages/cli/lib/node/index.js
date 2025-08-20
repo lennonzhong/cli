@@ -1,5 +1,4 @@
 export { defineConfig } from './config/varlet.config.js';
-export * from '@changba-compnent-v3/release';
 export * from './commands/dev.js';
 export * from './commands/build.js';
 export * from './commands/compile.js';
@@ -9,5 +8,4 @@ export * from './commands/create.js';
 export * from './commands/preview.js';
 export * from './commands/vite.js';
 export * from './commands/extension.js';
-export * from './commands/checklist.js';
 export * from './commands/styleVars.js';
